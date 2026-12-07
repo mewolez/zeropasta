@@ -1,0 +1,8 @@
+allprojects {
+	tasks.register('printCp') {
+		doLast {
+			def cp = project.extensions.findByName('sourceSets')?.getByName('main')?.compileClasspath
+			if (cp != null) { cp.files.each { f -> println 'CP: ' + f } }
+		}
+	}
+}
